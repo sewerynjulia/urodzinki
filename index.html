@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Drobny upominek</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg,
+                    #dceeff,
+                    #b8d8f8,
+                    #eaf5ff);
+            overflow-x: hidden;
+            overflow-y: auto;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 45px 30px;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 15px 40px rgba(49, 91, 133, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            animation: appear 1s ease;
+        }
+
+        h1 {
+            color: #315b85;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #567795;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .gift {
+            font-size: 85px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        button {
+            border: none;
+            padding: 17px 30px;
+            border-radius: 50px;
+            background: #659acd;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(49, 91, 133, 0.2);
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            background: #315b85;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #789bb9;
+        }
+
+        .scratch-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            height: 110px;
+            margin: 25px auto;
+            border-radius: 18px;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .scratch-message {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf5ff;
+            color: #315b85;
+            font-size: 1.15rem;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        #scratchCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        #continueButton {
+            display: none;
+            margin: 10px auto;
+        }
+
+        .confetti {
+            position: fixed;
+            top: -20px;
+            animation: fall 5s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+
+        .scratch-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            height: 110px;
+            margin: 25px auto;
+            border-radius: 18px;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .scratch-message {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff0f6;
+            color: #a64d79;
+            font-size: 1.15rem;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        #scratchCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        #continueButton {
+            display: none;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SLIDE 1: BIRTHDAY SURPRISE -->
+
+    <div class="container" id="birthdaySlide">
+
+        <div class="gift">🎁</div>
+
+        <h1>Wszystkiego najlepszego! 💗</h1>
+
+        <p>
+            57 lat to nie w kij dmuchał...
+            Wymaga więc specjalnego prezentu!
+            <br>
+            Gotowy, aby zobaczyć szczegóły?
+        </p>
+        <div class="scratch-wrapper">
+            <div class="scratch-message">
+                W 2027 zobaczysz...
+            </div>
+
+            <canvas id="scratchCanvas"></canvas>
+        </div>
+
+        <button id="continueButton" onclick="goToLocationSlide()">
+            Przejdź do lokalizacji!
+        </button>
+
+        <div class="footer">
+            Tata Krzychuń
+        </div>
+
+    </div>
+
+
+    <!-- SLIDE 2: SECRET LOCATION -->
+
+    <div class="container" id="locationSlide" style="display:none;">
+
+        <div class="gift">📍</div>
+
+        <h1>Nadchodzi przygoda!</h1>
+
+        <p>
+            Miejsce specjalne to
+            <br><br>
+            <bold>ŻYWIEC i WIEPRZ
+                <br><br>
+
+        </p>
+
+        <button onclick="revealLocation()">
+            Odkryj pinezkę ↗
+        </button>
+
+        <div class="footer">
+            Tata Krzychuń </div>
+
+    </div>
+
+
+    <!-- SLIDE 3: ITINERARY -->
+
+    <div class="container" id="itinerarySlide" style="display:none;">
+
+        <div class="gift">🐻</div>
+
+        <h1>A w planie</h1>
+
+        <p>
+            Wyjątkowe aktywności!
+        </p>
+
+        <div style="
+        text-align:left;
+        color:#75516c;
+        line-height:1.8;
+        margin:25px 0;
+    ">
+
+            <p>🛶<b>Jezioro Żywieckie</b><br></p>
+
+            <p>🍺 <b>Spotkanie w Browarze PINTA - oprowadzanie po Browarze</b><br></p>
+
+            <p>🍕 <b>Pyszny obiad</b><br></p>
+
+            <p>🚶<b>Wycieczka krajoznawcza</b><br></p>
+
+        </div>
+
+        <p>Mam nadzieję, że zachęciłam</p>
+
+        <button onclick="goToDateSlide()">
+            Wybierzmy datę →
+        </button>
+
+        <div class="footer">
+            Tata Krzychuń
+        </div>
+
+    </div>
+
+    <!-- SLIDE 4: DATE SELECTION -->
+
+    <div class="container" id="dateSlide" style="display:none;">
+
+        <div class="gift">📅</div>
+
+        <h1>Ostateczna decyzja zależy od Ciebie</h1>
+
+        <p>
+            A każda przygoda potrzebuje czasu
+        </p>
+
+        <label for="birthdayDate" style="display:block; color:#a64d79; margin-bottom:12px;">
+            Wybieram datę:
+        </label>
+
+        <input type="date" id="birthdayDate" style="
+            padding:15px;
+            border:2px solid #d66b9c;
+            border-radius:15px;
+            font-size:16px;
+            color:#75516c;
+            background:#fff0f6;
+            margin-bottom:25px;
+            max-width:100%;
+        ">
+
+        <br>
+
+        <button onclick="confirmDate()">
+            Potwierdzam!
+        </button>
+
+
+    </div>
+
+    <script>
+
+        const canvas = document.getElementById("scratchCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let scratching = false;
+        let revealed = false;
+
+        function setupScratchCard() {
+
+            const rect = canvas.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+
+            ctx.scale(dpr, dpr);
+
+            ctx.fillStyle = "#659ACD";
+            ctx.fillRect(0, 0, rect.width, rect.height);
+
+            // Decorative scratch-card text
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "bold 17px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            ctx.fillText(
+                "ZDRAP!",
+                rect.width / 2,
+                rect.height / 2
+            );
+        }
+
+        function scratch(e) {
+
+            if (!scratching || revealed) return;
+
+            const rect = canvas.getBoundingClientRect();
+
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            ctx.globalCompositeOperation = "destination-out";
+
+            ctx.beginPath();
+            ctx.arc(x, y, 22, 0, Math.PI * 2);
+            ctx.fill();
+
+            checkScratchProgress();
+        }
+
+        function checkScratchProgress() {
+
+            const pixels = ctx.getImageData(
+                0, 0, canvas.width, canvas.height
+            ).data;
+
+            let transparent = 0;
+
+            for (let i = 3; i < pixels.length; i += 4) {
+                if (pixels[i] === 0) transparent++;
+            }
+
+            const percentage = transparent / (pixels.length / 4);
+
+            if (percentage > 0.45 && !revealed) {
+
+                revealed = true;
+
+                canvas.style.transition = "opacity 0.8s";
+                canvas.style.opacity = "0";
+
+                setTimeout(() => {
+                    canvas.style.display = "none";
+
+                    document.getElementById(
+                        "continueButton"
+                    ).style.display = "block";
+
+                }, 800);
+            }
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+            scratching = true;
+            canvas.setPointerCapture(e.pointerId);
+            scratch(e);
+        });
+
+        canvas.addEventListener("pointermove", scratch);
+
+        canvas.addEventListener("pointerup", () => {
+            scratching = false;
+        });
+
+        canvas.addEventListener("pointercancel", () => {
+            scratching = false;
+        });
+
+        setupScratchCard();
+
+        // SLIDE 1 → SLIDE 2
+
+        function goToLocationSlide() {
+
+            document.getElementById("birthdaySlide").style.display = "none";
+
+            document.getElementById("locationSlide").style.display = "block";
+
+        }
+
+
+        // SLIDE 2 → GOOGLE MAPS
+
+        function revealLocation() {
+
+            // PASTE YOUR SECRET GOOGLE MAPS LINK BELOW
+
+            const secretLocation =
+                "https://maps.app.goo.gl/X1WbrQn5FXs2wv6b9";
+
+
+            // Open Google Maps in a new tab
+            window.open(secretLocation, "_blank");
+
+            // Keep the birthday website open
+            // and move to the date selection slide
+            goToItinerarySlide();
+        }
+
+
+
+
+        function goToItinerarySlide() {
+
+            document.getElementById("locationSlide").style.display = "none";
+
+            document.getElementById("itinerarySlide").style.display = "block";
+
+        }
+
+        function goToDateSlide() {
+
+            document.getElementById("itinerarySlide").style.display = "none";
+
+            document.getElementById("dateSlide").style.display = "block";
+
+        }
+
+        function confirmDate() {
+
+            const selectedDate =
+                document.getElementById("birthdayDate").value;
+
+            if (!selectedDate) {
+                alert("Najpierw data!");
+                return;
+            }
+
+            alert(
+                "Hurrrrraaaaa! Widzimy się już " +
+                selectedDate +
+                "! Pakuj walizy!"
+            );
+
+        }
+
+
+        // FALLING BIRTHDAY DECORATIONS
+
+        const decorations = ["💙", "🌊", "🍻", "🍝", "🐻", "🩵"];
+
+        for (let i = 0; i < 20; i++) {
+
+            const item = document.createElement("div");
+
+            item.className = "confetti";
+
+            item.textContent =
+                decorations[Math.floor(Math.random() * decorations.length)];
+
+            item.style.left = Math.random() * 100 + "vw";
+
+            item.style.animationDuration =
+                (3 + Math.random() * 4) + "s";
+
+            item.style.animationDelay =
+                Math.random() * 5 + "s";
+
+            document.body.appendChild(item);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
